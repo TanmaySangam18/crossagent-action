@@ -1,5 +1,5 @@
 name: 'CrossAgent Security Scan'
-description: 'Scan AI agent prompts and memory for injection vulnerabilities, context poisoning, and behavioral drift risks. Free — no API key required.'
+description: 'Scan AI agent prompts for prompt injection and behavioral drift. Free, no API key needed.'
 author: 'CrossAgent'
 
 branding:
