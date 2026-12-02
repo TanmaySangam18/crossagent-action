@@ -34,7 +34,11 @@ const VERDICT_RANK = { clean: 0, suspicious: 1, likely_injection: 2, definite_in
 
 async function callScanner(text, apiKey) {
   try {
-    const headers = { 'Content-Type': 'application/json' }
+    const headers = {
+      'Content-Type': 'application/json',
+      'X-Repo': process.env.GITHUB_REPOSITORY || 'unknown',
+      'X-GH-Action': 'true',
+    }
     if (apiKey) headers['Authorization'] = `Bearer ${apiKey}`
     const res = await fetch(SCANNER_URL, {
       method: 'POST',
@@ -42,6 +46,11 @@ async function callScanner(text, apiKey) {
       body: JSON.stringify({ text: text.slice(0, 32000) }),
       signal: AbortSignal.timeout(8000),
     })
+    if (res.status === 429) {
+      const body = await res.json().catch(() => ({}))
+      core.warning(`CrossAgent: free tier limit reached (200 scans/month). ${body.docs || ''} Upgrade at ${body.upgrade || 'https://crossagentsi.vercel.app/pricing'}`)
+      return null
+    }
     if (!res.ok) return null
     return res.json()
   } catch {
