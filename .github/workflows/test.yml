@@ -1,0 +1,24 @@
+name: Test CrossAgent Action
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: CrossAgent Security Scan
+        id: scan
+        uses: ./
+        with:
+          threshold: '60'
+          fail-on: 'definite_injection'
+
+      - name: Print results
+        run: |
+          echo "Findings: ${{ steps.scan.outputs.findings-count }}"
+          echo "Highest score: ${{ steps.scan.outputs.highest-score }}"
+          echo "Verdict: ${{ steps.scan.outputs.verdict }}"

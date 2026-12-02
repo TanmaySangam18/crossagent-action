@@ -1,0 +1,37 @@
+name: 'CrossAgent Security Scan'
+description: 'Scan AI agent prompts and memory for injection vulnerabilities, context poisoning, and behavioral drift risks. Free — no API key required.'
+author: 'CrossAgent'
+
+branding:
+  icon: 'shield'
+  color: 'green'
+
+inputs:
+  api-key:
+    description: 'CrossAgent API key (optional — scanner is free without one)'
+    required: false
+    default: ''
+  threshold:
+    description: 'Risk score (0–100) above which to flag a finding'
+    required: false
+    default: '70'
+  fail-on:
+    description: 'Minimum verdict to fail the build: suspicious | likely_injection | definite_injection'
+    required: false
+    default: 'likely_injection'
+  paths:
+    description: 'Comma-separated glob patterns to scan. Defaults to common prompt/agent file types.'
+    required: false
+    default: ''
+
+outputs:
+  findings-count:
+    description: 'Number of security issues found'
+  highest-score:
+    description: 'Highest risk score detected (0–100)'
+  verdict:
+    description: 'Overall scan verdict: clean | suspicious | likely_injection | definite_injection'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
